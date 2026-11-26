@@ -2,7 +2,6 @@ package com.example.api_practica.ui.menu
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import com.example.api_practica.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +34,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.api_practica.R
+import com.example.api_practica.ui.theme.APIPracticaTheme
 import com.example.api_practica.ui.theme.AzulNoche
 import com.example.api_practica.ui.theme.AzulVivo
 import com.example.api_practica.ui.theme.BordeSuave
@@ -45,8 +47,8 @@ import com.example.api_practica.ui.theme.Morado
 import com.example.api_practica.ui.theme.Naranja
 import com.example.api_practica.ui.theme.TextoSecundario
 import com.example.api_practica.ui.theme.TextoSobreNoche
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.api_practica.ui.theme.APIPracticaTheme
+// import androidx.compose.material.icons.filled.Style
+// import com.example.api_practica.ui.theme.AcentoTarot
 
 /**
  * Menú principal: encabezado con logo y nombre de la app, y una tarjeta por API.
@@ -57,7 +59,8 @@ fun MenuScreen(
     onIrAEspecies: () -> Unit,
     onIrAArticulos: () -> Unit,
     onIrAGenes: () -> Unit,
-    onIrATaxones: () -> Unit
+    onIrATaxones: () -> Unit,
+    onIrATarot: () -> Unit = {}
 ) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         EncabezadoMenu()
@@ -75,6 +78,7 @@ fun MenuScreen(
             OpcionMenu("Artículos científicos", "Crossref · publicaciones sobre un tema", Icons.AutoMirrored.Filled.Article, AzulVivo, onIrAArticulos)
             OpcionMenu("Genes y ADN", "Ensembl · ubicación de un gen", Icons.Filled.Biotech, Magenta, onIrAGenes)
             OpcionMenu("Fotos de especies", "iNaturalist · foto y nombre común", Icons.Filled.PhotoCamera, Morado, onIrATaxones)
+            // OpcionMenu("Tarot", "tarotapi.dev · cartas al azar", Icons.Filled.Style, AcentoTarot, onIrATarot)
         }
     }
 }
@@ -162,7 +166,8 @@ private fun MenuScreenPreview() {
             onIrAEspecies = {},
             onIrAArticulos = {},
             onIrAGenes = {},
-            onIrATaxones = {}
+            onIrATaxones = {},
+            onIrATarot = {}
         )
     }
 }

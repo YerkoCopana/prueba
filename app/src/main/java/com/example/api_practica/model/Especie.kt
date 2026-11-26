@@ -2,7 +2,7 @@ package com.example.api_practica.model
 
 import com.google.gson.annotations.SerializedName
 
-// Esta es la clase de "adentro" (cada especie)
+// lase de "adentro" (cada especie)
 data class Especie(
     @SerializedName("key") val id: Long?,
     @SerializedName("scientificName") val nombreCientifico: String?,
@@ -19,7 +19,7 @@ data class Especie(
     fun familiaSegura(): String = familia ?: "Sin familia"
 }
 
-// Esta es la clase que envuelve la respuesta de la API
+//clase que envuelve la respuesta de la API
 data class EspeciesRespuesta(
     @SerializedName("count") val total: Int?,
     @SerializedName("results") val especies: List<Especie>?

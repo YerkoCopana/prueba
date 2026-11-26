@@ -36,3 +36,5 @@ val FondoINaturalist = Color(0xFFF1E8FB)
 
 // Franja de marca debajo de los encabezados
 val DegradadoMarca = listOf(Cian, AzulVivo, Morado, Magenta, Naranja)
+
+// val AcentoTarot = Color(0xFF00796B)

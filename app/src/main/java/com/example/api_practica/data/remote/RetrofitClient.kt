@@ -1,5 +1,6 @@
 package com.example.api_practica.data.remote
 
+import com.example.api_practica.data.remote.RetrofitClient.crearRetrofit
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -18,6 +19,7 @@ object RetrofitClient {
     private const val BASE_URL_CROSSREF = "https://api.crossref.org/"
     private const val BASE_URL_INATURALIST = "https://api.inaturalist.org/v1/"
 
+    // private const val BASE_URL_TAROT = "https://tarotapi.dev/api/v1/"
     private val clienteHttp: OkHttpClient = OkHttpClient.Builder()
         // Muestra cada petición en Logcat (filtrar por "OkHttp").
         .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
@@ -42,4 +44,9 @@ object RetrofitClient {
     val iNaturalistApi: INaturalistApiService by lazy {
         crearRetrofit(BASE_URL_INATURALIST).create(INaturalistApiService::class.java)
     }
+    /*
+    val tarotApi: NuevaApiService by lazy {
+        crearRetrofit(BASE_URL_TAROT).create(NuevaApiService::class.java)
+    }
+    */
 }

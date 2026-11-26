@@ -40,7 +40,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.api_practica.model.Articulo
-import com.example.api_practica.model.Autor
 import com.example.api_practica.ui.components.EncabezadoPantalla
 import com.example.api_practica.ui.components.MensajeError
 import com.example.api_practica.ui.theme.APIPracticaTheme

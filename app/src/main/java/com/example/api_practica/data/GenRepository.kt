@@ -3,9 +3,9 @@ package com.example.api_practica.data
 import com.example.api_practica.data.remote.EnsemblApiService
 import com.example.api_practica.data.remote.RetrofitClient
 import com.example.api_practica.model.Gen
+import com.example.api_practica.model.Secuencia
 import com.example.api_practica.util.Resultado
 import com.example.api_practica.util.llamarApi
-import com.example.api_practica.model.Secuencia
 
 /**
  * Contrato para obtener un gen. El ViewModel depende de esta interfaz, no de Retrofit.

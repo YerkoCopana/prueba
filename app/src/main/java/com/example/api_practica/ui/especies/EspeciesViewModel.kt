@@ -4,8 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.api_practica.data.GbifRepository
-import com.example.api_practica.data.GbifRepositoryRemoto
-import com.example.api_practica.data.remote.RetrofitClient
 import com.example.api_practica.model.Especie
 import com.example.api_practica.util.Resultado
 import kotlinx.coroutines.flow.MutableStateFlow

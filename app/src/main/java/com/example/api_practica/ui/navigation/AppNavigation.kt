@@ -1,4 +1,5 @@
 package com.example.api_practica.ui.navigation
+// import com.example.api_practica.ui.NuevaApi.TarotScreen
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
@@ -15,6 +16,7 @@ private const val RUTA_ESPECIES = "especies"
 private const val RUTA_ARTICULOS = "articulos"
 private const val RUTA_GENES = "genes"
 private const val RUTA_TAXONES = "taxones"
+// private const val RUTA_TAROT = "tarot"
 
 /**
  * Grafo de navegación: "menu" (inicio) -> cada una de las 4 pantallas.
@@ -31,12 +33,14 @@ fun AppNavigation() {
                 onIrAEspecies = { navController.navigate(RUTA_ESPECIES) },
                 onIrAArticulos = { navController.navigate(RUTA_ARTICULOS) },
                 onIrAGenes = { navController.navigate(RUTA_GENES) },
-                onIrATaxones = { navController.navigate(RUTA_TAXONES) }
+                onIrATaxones = { navController.navigate(RUTA_TAXONES) },
+                // onIrATarot = { navController.navigate(RUTA_TAROT) }
             )
         }
         composable(RUTA_ESPECIES) { EspeciesScreen(onVolver = volver) }
         composable(RUTA_ARTICULOS) { ArticulosScreen(onVolver = volver) }
         composable(RUTA_GENES) { GenesScreen(onVolver = volver) }
         composable(RUTA_TAXONES) { TaxonesScreen(onVolver = volver) }
+        // composable(RUTA_TAROT) { TarotScreen(onVolver = volver) }
     }
 }
