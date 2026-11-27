@@ -1,6 +1,6 @@
 # 🧬 Biología a tu alcance
 
-Aplicación móvil desarrollada en Android con Kotlin y Jetpack Compose que permite investigar especies, observaciones en la naturaleza, artículos científicos y genes consultando 4 APIs públicas en tiempo real.
+Aplicación móvil desarrollada en Android con Kotlin y Jetpack Compose que permite investigar especies, observaciones en la naturaleza, artículos científicos y genes consultando 5 APIs públicas en tiempo real.
 
 ---
 
@@ -14,6 +14,9 @@ La aplicación consume las siguientes APIs REST gratuitas (sin necesidad de API 
 | 2 | **iNaturalist** | Taxones, fotos y observaciones de flora y fauna | `https://api.inaturalist.org/v1/taxa?q=Puma%20concolor` |
 | 3 | **Crossref** | Publicaciones científicas y artículos académicos | `https://api.crossref.org/works?query=puma+concolor&rows=5` |
 | 4 | **Ensembl** | Ubicación genómica, cromosomas y secuencias de ADN | `https://rest.ensembl.org/lookup/symbol/homo_sapiens/BRCA2?content-type=application/json` |
+| 5 | **Rick and Morty** | Personajes, imágenes, especie y estado | `https://rickandmortyapi.com/api/character?name=rick` |
+
+El módulo Rick and Morty permite buscar por nombre y navegar por páginas. Usa Retrofit, Gson, Coil, el repositorio y los componentes comunes de MVVM.
 
 ---
 
@@ -86,7 +89,7 @@ El proyecto aplica los principios SOLID a lo largo de su diseño y desarrollo:
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/Nox4dr1/android-app-API-Practica.git
+   git clone https://github.com/YerkoCopana/prueba.git
    ```
 2. Abrir el proyecto en **Android Studio**.
 3. Sincronizar las dependencias de **Gradle**.
