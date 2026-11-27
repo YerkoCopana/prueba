@@ -98,7 +98,7 @@ fun TaxonesScreen(
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Buscar personajes")
+                Text("Buscar personaje")
             }
         }
 
@@ -141,7 +141,7 @@ fun TaxonesScreen(
 
             else -> {
                 Text(
-                    text = "No hay personajes para mostrar. Busca por nombre o deja el campo vacío.",
+                    text = "No se encontró ningún personaje.",
                     modifier = Modifier.padding(24.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextoSecundario

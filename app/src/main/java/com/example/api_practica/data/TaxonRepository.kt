@@ -15,6 +15,6 @@ class TaxonRepositoryRemoto(
 ) : TaxonRepository {
     override suspend fun buscarTaxones(consulta: String): Resultado<List<Taxon>> =
         llamarApi {
-            api.buscarTaxones(consulta.trim().takeIf { it.isNotEmpty() }).taxones.orEmpty()
+            api.buscarTaxones(consulta.trim().takeIf { it.isNotEmpty() }).taxones.orEmpty().take(1)
         }
 }

@@ -17,7 +17,7 @@ La aplicación consume las siguientes APIs REST gratuitas (sin necesidad de API 
 
 ---
 
-Los archivos y nombres de clases originales de iNaturalist se conservan, pero ahora consumen Rick and Morty. La búsqueda muestra la primera página de resultados; dejar el nombre vacío muestra el listado inicial.
+Los archivos y nombres de clases originales de iNaturalist se conservan, pero ahora consumen Rick and Morty. La búsqueda muestra solo el primer personaje encontrado. Si el nombre está vacío, se muestra el primer personaje del listado.
 
 ## Paleta de colores
 
