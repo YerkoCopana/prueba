@@ -2,9 +2,6 @@ package com.example.api_practica.ui.menu
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,7 +38,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.api_practica.R
 import com.example.api_practica.ui.theme.APIPracticaTheme
-import com.example.api_practica.ui.theme.AcentoRickMorty
 import com.example.api_practica.ui.theme.AzulNoche
 import com.example.api_practica.ui.theme.AzulVivo
 import com.example.api_practica.ui.theme.BordeSuave
@@ -64,10 +60,9 @@ fun MenuScreen(
     onIrAArticulos: () -> Unit,
     onIrAGenes: () -> Unit,
     onIrATaxones: () -> Unit,
-    onIrARickMorty: () -> Unit = {},
     onIrATarot: () -> Unit = {}
 ) {
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).navigationBarsPadding().verticalScroll(rememberScrollState())) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         EncabezadoMenu()
         Text(
             "EXPLORA",
@@ -76,14 +71,13 @@ fun MenuScreen(
             color = TextoSecundario
         )
         Column(
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+            modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             OpcionMenu("Especies", "GBIF · clasificación de una especie", Icons.Filled.Eco, Naranja, onIrAEspecies)
             OpcionMenu("Artículos científicos", "Crossref · publicaciones sobre un tema", Icons.AutoMirrored.Filled.Article, AzulVivo, onIrAArticulos)
             OpcionMenu("Genes y ADN", "Ensembl · ubicación de un gen", Icons.Filled.Biotech, Magenta, onIrAGenes)
-            OpcionMenu("Fotos de especies", "iNaturalist · foto y nombre común", Icons.Filled.PhotoCamera, Morado, onIrATaxones)
-            OpcionMenu("Rick and Morty", "Personajes · nombre y fotografía", Icons.Filled.PhotoCamera, AcentoRickMorty, onIrARickMorty)
+            OpcionMenu("Rick and Morty", "Personajes · nombre y fotografía", Icons.Filled.PhotoCamera, Morado, onIrATaxones)
             // OpcionMenu("Tarot", "tarotapi.dev · cartas al azar", Icons.Filled.Style, AcentoTarot, onIrATarot)
         }
     }
@@ -173,7 +167,6 @@ private fun MenuScreenPreview() {
             onIrAArticulos = {},
             onIrAGenes = {},
             onIrATaxones = {},
-            onIrARickMorty = {},
             onIrATarot = {}
         )
     }

@@ -5,11 +5,8 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface INaturalistApiService {
-
-    @GET("taxa")
+    @GET("character")
     suspend fun buscarTaxones(
-        @Query("q") consulta: String,
-        @Query("locale") idioma: String = "es"
+        @Query("name") consulta: String?
     ): TaxonesRespuesta
-
 }

@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -57,9 +56,9 @@ fun TaxonesScreen(
     ) {
 
         EncabezadoPantalla(
-            titulo = "Fotos de especies",
-            subtitulo = "iNaturalist · foto y nombre común",
-            etiqueta = "iNaturalist",
+            titulo = "Rick and Morty",
+            subtitulo = "Personajes · nombre y fotografía",
+            etiqueta = "API",
             colorEtiqueta = AcentoINaturalist,
             onVolver = onVolver
         )
@@ -77,10 +76,10 @@ fun TaxonesScreen(
                     viewModel.actualizarConsulta(it)
                 },
                 label = {
-                    Text("Animal o planta")
+                    Text("Nombre del personaje")
                 },
                 placeholder = {
-                    Text("Ejemplo: Jaguar")
+                    Text("Ejemplo: Rick")
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
@@ -99,7 +98,7 @@ fun TaxonesScreen(
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Buscar especies")
+                Text("Buscar personajes")
             }
         }
 
@@ -142,7 +141,7 @@ fun TaxonesScreen(
 
             else -> {
                 Text(
-                    text = "Busca un animal o planta para conocer sus fotografías y datos.",
+                    text = "No hay personajes para mostrar. Busca por nombre o deja el campo vacío.",
                     modifier = Modifier.padding(24.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextoSecundario
@@ -173,7 +172,7 @@ private fun TarjetaTaxon(taxon: Taxon) {
                 AsyncImage(
                     model = taxon.foto?.urlMediana,
                     contentDescription =
-                        taxon.nombreCientificoTexto(),
+                        taxon.nombreTexto(),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -181,13 +180,6 @@ private fun TarjetaTaxon(taxon: Taxon) {
                         .clip(RoundedCornerShape(14.dp))
                 )
 
-                taxon.foto?.autoria?.let { autoria ->
-                    Text(
-                        text = autoria,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextoSecundario
-                    )
-                }
 
             } else {
                 Text(
@@ -197,26 +189,22 @@ private fun TarjetaTaxon(taxon: Taxon) {
             }
 
             Text(
-                text = taxon.nombreComunTexto(),
+                text = taxon.nombreTexto(),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = AcentoINaturalist
             )
 
-            Text(
-                text = taxon.nombreCientificoTexto(),
-                fontStyle = FontStyle.Italic,
-                style = MaterialTheme.typography.bodyLarge
-            )
+            Text("Especie: " + taxon.especieTexto())
 
             HorizontalDivider()
 
             Text(
-                text = "Rango: ${taxon.rangoTexto()}"
+                text = "Estado: ${taxon.estadoTexto()}"
             )
 
             Text(
-                text = "Observaciones: ${taxon.observacionesTexto()}"
+                text = "Género: ${taxon.generoTexto()}"
             )
 
             Text(

@@ -3,52 +3,28 @@ package com.example.api_practica.model
 import com.google.gson.annotations.SerializedName
 
 data class Taxon(
-    @SerializedName("id")
-    val id: Int?,
-
-    @SerializedName("name")
-    val nombreCientifico: String?,
-
-    @SerializedName("preferred_common_name")
-    val nombreComun: String?,
-
-    @SerializedName("rank")
-    val rango: String?,
-
-    @SerializedName("observations_count")
-    val observaciones: Int?,
-
-    @SerializedName("wikipedia_url")
-    val urlWikipedia: String?,
-
-    @SerializedName("default_photo")
-    val foto: Foto?
+    @SerializedName("id") val id: Int?,
+    @SerializedName("name") val nombre: String?,
+    @SerializedName("species") val especie: String?,
+    @SerializedName("status") val estado: String?,
+    @SerializedName("gender") val genero: String?,
+    @SerializedName("image") val imagen: String?
 ) {
-    fun nombreCientificoTexto(): String =
-        nombreCientifico ?: "Sin dato"
-
-    fun nombreComunTexto(): String =
-        nombreComun ?: "Sin dato"
-
-    fun rangoTexto(): String =
-        rango ?: "Sin dato"
-
-    fun observacionesTexto(): String =
-        observaciones?.toString() ?: "Sin dato"
+    fun nombreTexto(): String = nombre ?: "Sin dato"
+    fun especieTexto(): String = especie ?: "Sin dato"
+    fun estadoTexto(): String = when (estado) {
+        "Alive" -> "Vivo"
+        "Dead" -> "Fallecido"
+        "unknown" -> "Desconocido"
+        else -> estado ?: "Sin dato"
+    }
+    fun generoTexto(): String = genero ?: "Sin dato"
+    val foto: Foto?
+        get() = imagen?.let { Foto(it) }
 }
 
-data class Foto(
-    @SerializedName("medium_url")
-    val urlMediana: String?,
-
-    @SerializedName("attribution")
-    val autoria: String?
-)
+data class Foto(val urlMediana: String?)
 
 data class TaxonesRespuesta(
-    @SerializedName("total_results")
-    val total: Int?,
-
-    @SerializedName("results")
-    val taxones: List<Taxon>?
+    @SerializedName("results") val taxones: List<Taxon>?
 )

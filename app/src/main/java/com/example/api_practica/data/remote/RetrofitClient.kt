@@ -8,7 +8,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 /**
  * Única instancia de los clientes de red de la app (patrón singleton con `object`).
- * Un solo cliente HTTP compartido por las 5 APIs; cada API tiene su propia base url.
+ * Un solo cliente HTTP compartido por las 4 APIs; cada API tiene su propia base url.
  * SOLID (O): agregar una API nueva es agregar una base url y una línea con [crearRetrofit].
  */
 object RetrofitClient {
@@ -17,9 +17,8 @@ object RetrofitClient {
     private const val BASE_URL_ENSEMBL = "https://rest.ensembl.org/"
     private const val BASE_URL_GBIF = "https://api.gbif.org/v1/"
     private const val BASE_URL_CROSSREF = "https://api.crossref.org/"
-    private const val BASE_URL_INATURALIST = "https://api.inaturalist.org/v1/"
+    private const val BASE_URL_INATURALIST = "https://rickandmortyapi.com/api/"
 
-    private const val BASE_URL_RICK_MORTY = "https://rickandmortyapi.com/api/"
     // private const val BASE_URL_TAROT = "https://tarotapi.dev/api/v1/"
     private val clienteHttp: OkHttpClient = OkHttpClient.Builder()
         // Muestra cada petición en Logcat (filtrar por "OkHttp").
@@ -44,9 +43,6 @@ object RetrofitClient {
     }
     val iNaturalistApi: INaturalistApiService by lazy {
         crearRetrofit(BASE_URL_INATURALIST).create(INaturalistApiService::class.java)
-    }
-    val rickMortyApi: RickMortyApiService by lazy {
-        crearRetrofit(BASE_URL_RICK_MORTY).create(RickMortyApiService::class.java)
     }
     /*
     val tarotApi: NuevaApiService by lazy {

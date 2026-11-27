@@ -38,5 +38,3 @@ val FondoINaturalist = Color(0xFFF1E8FB)
 val DegradadoMarca = listOf(Cian, AzulVivo, Morado, Magenta, Naranja)
 
 // val AcentoTarot = Color(0xFF00796B)
-
-val AcentoRickMorty = Color(0xFF367C32)

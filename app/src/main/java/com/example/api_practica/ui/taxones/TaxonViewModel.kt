@@ -29,6 +29,8 @@ class TaxonViewModel(
     val estado: StateFlow<TaxonUiState> =
         _estado.asStateFlow()
 
+    init { buscar() }
+
     fun actualizarConsulta(consulta: String) {
         _estado.update {
             it.copy(consulta = consulta)
@@ -38,12 +40,7 @@ class TaxonViewModel(
     fun buscar() {
         val consulta = _estado.value.consulta.trim()
 
-        if (consulta.isBlank()) {
-            _estado.update {
-                it.copy(error = "Escribe un animal o planta.")
-            }
-            return
-        }
+        if (_estado.value.cargando) return
 
         viewModelScope.launch {
             _estado.update {

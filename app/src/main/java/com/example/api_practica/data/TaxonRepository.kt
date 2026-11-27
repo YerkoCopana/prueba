@@ -7,26 +7,14 @@ import com.example.api_practica.util.Resultado
 import com.example.api_practica.util.llamarApi
 
 interface TaxonRepository {
-
-    suspend fun buscarTaxones(
-        consulta: String
-    ): Resultado<List<Taxon>>
-
+    suspend fun buscarTaxones(consulta: String): Resultado<List<Taxon>>
 }
 
 class TaxonRepositoryRemoto(
-    private val api: INaturalistApiService =
-        RetrofitClient.iNaturalistApi
+    private val api: INaturalistApiService = RetrofitClient.iNaturalistApi
 ) : TaxonRepository {
-
-    override suspend fun buscarTaxones(
-        consulta: String
-    ): Resultado<List<Taxon>> = llamarApi {
-
-        api.buscarTaxones(
-            consulta.trim(),
-            "es"
-        ).taxones ?: emptyList()
-
-    }
+    override suspend fun buscarTaxones(consulta: String): Resultado<List<Taxon>> =
+        llamarApi {
+            api.buscarTaxones(consulta.trim().takeIf { it.isNotEmpty() }).taxones.orEmpty()
+        }
 }

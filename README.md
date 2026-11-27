@@ -1,6 +1,6 @@
 # 🧬 Biología a tu alcance
 
-Aplicación móvil desarrollada en Android con Kotlin y Jetpack Compose que permite investigar especies, observaciones en la naturaleza, artículos científicos y genes consultando 5 APIs públicas en tiempo real.
+Aplicación móvil desarrollada en Android con Kotlin y Jetpack Compose que permite investigar especies, personajes de Rick and Morty, artículos científicos y genes consultando 4 APIs públicas en tiempo real.
 
 ---
 
@@ -11,14 +11,13 @@ La aplicación consume las siguientes APIs REST gratuitas (sin necesidad de API 
 | # | API | Descripción | Endpoint de ejemplo |
 |---|-----|-------------|---------------------|
 | 1 | **GBIF** | Taxonomía y clasificación de especies | `https://api.gbif.org/v1/species/search?q=Puma%20concolor` |
-| 2 | **iNaturalist** | Taxones, fotos y observaciones de flora y fauna | `https://api.inaturalist.org/v1/taxa?q=Puma%20concolor` |
+| 2 | **Rick and Morty** | Personajes, fotografías, especie y estado | `https://rickandmortyapi.com/api/character?name=rick` |
 | 3 | **Crossref** | Publicaciones científicas y artículos académicos | `https://api.crossref.org/works?query=puma+concolor&rows=5` |
 | 4 | **Ensembl** | Ubicación genómica, cromosomas y secuencias de ADN | `https://rest.ensembl.org/lookup/symbol/homo_sapiens/BRCA2?content-type=application/json` |
-| 5 | **Rick and Morty** | Personajes, imágenes, especie y estado | `https://rickandmortyapi.com/api/character?name=rick` |
-
-El módulo Rick and Morty permite buscar por nombre y navegar por páginas. Usa Retrofit, Gson, Coil, el repositorio y los componentes comunes de MVVM.
 
 ---
+
+Los archivos y nombres de clases originales de iNaturalist se conservan, pero ahora consumen Rick and Morty. La búsqueda muestra la primera página de resultados; dejar el nombre vacío muestra el listado inicial.
 
 ## Paleta de colores
 
@@ -32,7 +31,7 @@ La identidad visual está inspirada en la biología, el ADN y la naturaleza, uti
 | **Azul Vivo** | `#2F6BFF` | Color corporativo y sección de artículos (Crossref) |
 | **Naranja** | `#F7931E` | Sección de especies (GBIF) |
 | **Magenta** | `#E0307A` | Sección de genes (Ensembl) |
-| **Morado** | `#7B2CBF` | Sección de fotos (iNaturalist) |
+| **Morado** | `#7B2CBF` | Sección de personajes (Rick and Morty) |
 | **Texto Secundario** | `#4B4770` | Subtítulos y metadatos |
 
 ---
@@ -89,7 +88,7 @@ El proyecto aplica los principios SOLID a lo largo de su diseño y desarrollo:
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/YerkoCopana/prueba.git
+   git clone https://github.com/Nox4dr1/android-app-API-Practica.git
    ```
 2. Abrir el proyecto en **Android Studio**.
 3. Sincronizar las dependencias de **Gradle**.
